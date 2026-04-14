@@ -27,14 +27,37 @@ git clone https://github.com/therealXiaomanChu/ex-skill ~/.openclaw/workspace/sk
 
 ## 依赖安装
 
-### 基础依赖（可选）
+### 基础依赖
 
 ```bash
 cd .claude/skills/create-ex  # 或你的安装路径
 pip3 install -r requirements.txt
 ```
 
-目前唯一的可选依赖是 `Pillow`，用于读取照片 EXIF 信息。如果你不需要照片分析功能，可以跳过。
+目前核心依赖包括：
+- `Pillow`：用于读取照片 EXIF 信息。
+- `openai`：用于调用 LLM API (DeepSeek/Qwen) 进行情感分析与性格提炼。
+
+---
+
+## 模型配置 (重要)
+
+本 Skill 使用 **DeepSeek** (或其它兼容 OpenAI 格式的中国模型) 作为核心提炼引擎。
+
+请在你的环境变量中设置以下内容：
+
+```bash
+export LLM_API_KEY="你的_DeepSeek_API_KEY"
+export LLM_BASE_URL="https://api.deepseek.com"  # 默认即为 DeepSeek
+export LLM_MODEL="deepseek-chat"               # 推荐使用 deepseek-chat (V3) 或 deepseek-reasoner (R1)
+```
+
+如果你使用的是通义千问 (Qwen)，请设置：
+```bash
+export LLM_API_KEY="你的_阿里云_DashScope_API_KEY"
+export LLM_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
+export LLM_MODEL="qwen-max"
+```
 
 ---
 

@@ -62,7 +62,14 @@ def init_skill(base_dir: str, slug: str):
     ]
     for d in dirs:
         os.makedirs(d, exist_ok=True)
-    print(f"已初始化目录：{skill_dir}")
+    
+    # 初始化 notes.md 模板
+    notes_path = os.path.join(skill_dir, 'memories', 'notes.md')
+    if not os.path.exists(notes_path):
+        with open(notes_path, 'w', encoding='utf-8') as f:
+            f.write("# 手动备注 / 关键回忆\n\n在此处记录你记得的关键信息，例如：\n- ta爱吃的食物\n- ta爱用的表情包含义\n- 你们之间特殊的纪念日\n- 只有你们懂的梗\n")
+    
+    print(f"已初始化目录及备注模板：{skill_dir}")
 
 
 def combine_skill(base_dir: str, slug: str):

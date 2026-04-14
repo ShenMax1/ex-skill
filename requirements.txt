@@ -1,5 +1,7 @@
 # 核心依赖（可选，没有也能用）
 Pillow>=9.0.0          # 照片 EXIF 读取
+openai>=1.0.0          # LLM API 调用 (DeepSeek/Qwen)
+python-dotenv>=1.0.0   # 环境变量配置管理
 
 # 以下为可选增强
 # chardet>=5.0.0       # 自动检测文件编码

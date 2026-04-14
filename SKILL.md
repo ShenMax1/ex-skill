@@ -46,6 +46,7 @@ allowed-tools: Read, Write, Edit, Bash
 | 解析 QQ 聊天记录导出 | `Bash` → `python3 ${CLAUDE_SKILL_DIR}/tools/qq_parser.py` |
 | 解析社交媒体内容 | `Bash` → `python3 ${CLAUDE_SKILL_DIR}/tools/social_parser.py` |
 | 分析照片元信息 | `Bash` → `python3 ${CLAUDE_SKILL_DIR}/tools/photo_analyzer.py` |
+| **LLM 提炼分析** | `Bash` → `python3 ${CLAUDE_SKILL_DIR}/tools/distiller.py --slug {slug}` |
 | 写入/更新 Skill 文件 | `Write` / `Edit` 工具 |
 | 版本管理 | `Bash` → `python3 ${CLAUDE_SKILL_DIR}/tools/version_manager.py` |
 | 列出已有 Skill | `Bash` → `python3 ${CLAUDE_SKILL_DIR}/tools/skill_writer.py --action list` |
@@ -208,26 +209,19 @@ python3 ${CLAUDE_SKILL_DIR}/tools/photo_analyzer.py \
 ---
 
 如果用户说"没有文件"或"跳过"，仅凭 Step 1 的手动信息生成 Skill。
-### Step 3：分析原材料
+### Step 3：分析与提炼 (由 LLM 驱动)
 
-将收集到的所有原材料和用户填写的基础信息汇总，按以下两条线分析：
+调用 `distiller.py` 脚本，该脚本会读取所有解析出的原材料，并调用中国模型（如 DeepSeek）进行深度分析。
 
-**线路 A（Relationship Memory）**：
+```bash
+python3 ${CLAUDE_SKILL_DIR}/tools/distiller.py --slug {slug}
+```
 
-* 参考 `${CLAUDE_SKILL_DIR}/prompts/memory_analyzer.md` 中的提取维度
-* 提取：共同经历、日常习惯、饮食偏好、约会模式、争吵模式、甜蜜瞬间、inside jokes
-* 建立关系时间线：认识 → 在一起 → 关键事件 → 分手
+**提炼维度**：
+1. **线路 A（Relationship Memory）**：共同经历、日常习惯、饮食偏好、约会模式、争吵模式、甜蜜瞬间、inside jokes、关系时间线。
+2. **线路 B（Persona）**：说话风格、情感表达模式、依恋类型、爱的语言、行为规则（5 层结构）。
 
-**线路 B（Persona）**：
-
-* 参考 `${CLAUDE_SKILL_DIR}/prompts/persona_analyzer.md` 中的提取维度
-* 将用户填写的标签翻译为具体行为规则（参见标签翻译表）
-* 从原材料中提取：说话风格、情感表达模式、依恋类型、爱的语言
-
-### Step 4：生成并预览
-
-参考 `${CLAUDE_SKILL_DIR}/prompts/memory_builder.md` 生成 Relationship Memory 内容。
-参考 `${CLAUDE_SKILL_DIR}/prompts/persona_builder.md` 生成 Persona 内容（5 层结构）。
+### Step 4：生成预览与保存
 
 向用户展示摘要（各 5-8 行），询问：
 
